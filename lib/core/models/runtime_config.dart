@@ -2918,6 +2918,7 @@ class SubscriptionEntry {
   const SubscriptionEntry({
     required this.id,
     required this.url,
+    this.vpsBinding = '',
     this.name = '',
     this.group = '',
     this.enabled = true,
@@ -2941,6 +2942,7 @@ class SubscriptionEntry {
   /// Идентификатор: стабилен, участвует в тегах аутбаундов и файлах кэша.
   final String id;
   final String url;
+  final String vpsBinding;
   final String name;
   final String group;
   final bool enabled;
@@ -3012,6 +3014,7 @@ class SubscriptionEntry {
 
   SubscriptionEntry copyWith({
     String? url,
+    String? vpsBinding,
     bool? enabled,
     String? name,
     String? group,
@@ -3034,6 +3037,7 @@ class SubscriptionEntry {
       SubscriptionEntry(
         id: id,
         url: url ?? this.url,
+        vpsBinding: vpsBinding ?? this.vpsBinding,
         name: name ?? this.name,
         group: group ?? this.group,
         enabled: enabled ?? this.enabled,
@@ -3057,6 +3061,7 @@ class SubscriptionEntry {
   Map<String, dynamic> toJson() => {
         'id': id,
         'url': url,
+        if (vpsBinding.isNotEmpty) 'vpsBinding': vpsBinding,
         'name': name,
         'group': group,
         'enabled': enabled,
@@ -3107,6 +3112,7 @@ class SubscriptionEntry {
     return SubscriptionEntry(
       id: (json['id'] as String?) ?? '',
       url: (json['url'] as String?) ?? '',
+      vpsBinding: (json['vpsBinding'] as String?) ?? '',
       name: (json['name'] as String?) ?? '',
       group: (json['group'] as String?) ?? '',
       enabled: json['enabled'] != false,

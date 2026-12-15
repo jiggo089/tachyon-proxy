@@ -13,6 +13,7 @@ import '../../core/models/runtime_config.dart';
 import '../../core/services/core_bridge.dart';
 import '../../core/services/link_parser.dart';
 import '../../core/services/privacy_mask.dart';
+import '../vps/vps_screen.dart';
 import 'tv_receive_dialog.dart';
 
 /// Экран профилей: список серверов и импорт подписки.
@@ -142,6 +143,12 @@ class _ProfilesTabState extends State<ProfilesTab> {
                       ),
                     ),
                   );
+                case 'vps_setup':
+                  await Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => VpsScreen(controller: controller),
+                    ),
+                  );
                 case 'warp_awg':
                 case 'warp_masque':
                   final useMasque = action == 'warp_masque';
@@ -242,6 +249,15 @@ class _ProfilesTabState extends State<ProfilesTab> {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.qr_code_2_rounded, size: 20),
                     title: Text(AppLocale.tr('Билет переноса (QR / URI)', 'Transfer Ticket (QR / URI)')),
+                  ),
+                ),
+                PopupMenuItem(
+                  value: 'vps_setup',
+                  child: ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.dns_outlined, size: 20),
+                    title: Text(AppLocale.tr('Свой VPS', 'Self-hosted VPS')),
                   ),
                 ),
                 PopupMenuItem(
